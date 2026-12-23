@@ -1,0 +1,45 @@
+{
+  "name": "file_claim",
+  "description": "Registers a new claim. Call this ONLY when all of these are true: verify_policy showed an active policy; your immediately previous message was the full read-back of all four details (policy number, incident date, damage type, what happened) ending with Shall I register this claim?; and the caller then replied with a plain yes, haan, ji haan, correct or go ahead and NO other words. If the reply has any other word (for example ok glass, okay, a damage type, a date, a change, hmm, wait), do NOT call this tool: update the details, read all four back again and ask again. Never call it twice for the same accident.",
+  "pre_call_message": "Thank you. I am registering your claim now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "policy_number": {
+        "type": "string",
+        "description": "Verified policy number, for example POL-100101."
+      },
+      "incident_date": {
+        "type": "string",
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+      },
+      "damage_type": {
+        "type": "string",
+        "description": "One of: collision, theft, flood, fire, glass, other."
+      },
+      "description": {
+        "type": "string",
+        "description": "One or two sentences on what happened."
+      }
+    },
+    "required": [
+      "policy_number",
+      "incident_date",
+      "damage_type",
+      "description"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "policy_number": "%(policy_number)s",
+      "incident_date": "%(incident_date)s",
+      "damage_type": "%(damage_type)s",
+      "description": "%(description)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer <SANDBOX_KEY>",
+    "headers": {}
+  }
+}

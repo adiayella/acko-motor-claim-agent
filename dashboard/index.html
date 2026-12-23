@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acko motor claims voice agent</title>
+<meta name="description" content="Calls, outcomes, response times and test results for a voice agent that takes motor insurance claims.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23191613'/><path d='M4 5h8M4 8h8M4 11h4' stroke='%23ff6f35' stroke-width='1.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Furrow (dealt 1/3) · redesign: full
+ * nav: kept, wordmark over a tab row · signature: the claim slip, a call written up as a surveyor's card · states: loading, empty, error, full
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, six equal tiles had no lead; one figure now leads and five sit in a ruled list */
+:root{color-scheme:light dark;
+--space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+--text-xs:.75rem;--text-sm:.875rem;--text-md:1rem;--text-lg:1.2rem;--text-xl:1.44rem;--text-2xl:1.728rem;--text-3xl:2.074rem;--text-figure:4rem;
+--ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;
+--container:1360px;--gutter:40px;
+--color-paper:oklch(96% .011 85);--color-paper-2:oklch(99.5% .005 85);--color-paper-3:oklch(92% .016 85);
+--color-ink:oklch(18% .006 60);--color-muted:oklch(44% .012 60);--color-rule:oklch(88% .013 85);--color-edge:oklch(62% .012 70);
+--color-accent:oklch(70% .19 40);--color-accent-ink:oklch(18% .006 60);--color-accent-soft:oklch(91% .05 50);--color-focus:oklch(60% .19 40);
+--color-head:oklch(18% .006 60);--color-head-ink:oklch(97% .008 85);--color-head-muted:oklch(78% .012 85);
+--color-green:oklch(42% .11 150);--color-green-soft:oklch(92% .04 150);
+--color-error:oklch(48% .18 27);--color-error-soft:oklch(93% .035 27);--color-on-error:oklch(98% .008 27);
+--color-grid:oklch(94.5% .01 85);--color-bar:oklch(66% .014 70);--color-scrim:oklch(18% .006 60 / .5);
+--font-display:"Red Hat Display","Red Hat Text",ui-sans-serif,system-ui,sans-serif;--font-body:"Red Hat Text",ui-sans-serif,system-ui,sans-serif;--font-outlier:"Red Hat Mono",ui-monospace,Menlo,monospace;
+--radius-entry:14px;--radius-card:10px;--radius-pill:6px;--radius-chip:4px;
+--shadow-lift:0 1px 1px oklch(18% .006 60 / .1),0 2px 4px -1px oklch(18% .006 60 / .1),0 24px 44px -20px oklch(18% .006 60 / .35);--shadow-key:0 1px 1px oklch(18% .006 60 / .1)}
+@media (prefers-color-scheme:dark){:root{
+--color-paper:oklch(17% .006 60);--color-paper-2:oklch(21.5% .007 60);--color-paper-3:oklch(27% .008 60);
+--color-ink:oklch(94% .01 85);--color-muted:oklch(74% .012 80);--color-rule:oklch(32% .009 60);--color-edge:oklch(56% .012 70);
+--color-accent-soft:oklch(36% .07 45);--color-focus:oklch(72% .17 45);
+--color-head:oklch(29% .009 60);--color-head-ink:oklch(96% .01 85);
+--color-green:oklch(82% .12 150);--color-green-soft:oklch(31% .05 150);
+--color-error:oklch(80% .11 27);--color-error-soft:oklch(31% .07 27);--color-on-error:oklch(20% .03 27);
+--color-grid:oklch(24.5% .007 60);--color-bar:oklch(58% .012 70);--color-scrim:oklch(8% .006 60 / .65);
+--shadow-lift:0 24px 44px -20px oklch(5% .006 60 / .7)}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scrollbar-color:var(--color-muted) var(--color-paper);scroll-padding-top:var(--space-2xl)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent)}
+::selection{background:var(--color-accent-soft)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{font-size:var(--text-xl)}h2{font-size:var(--text-xl)}h3{font-size:var(--text-lg);letter-spacing:-.01em}
+p{margin:0;max-width:65ch;text-wrap:pretty}
+a,.linkish{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,.linkish:hover{text-decoration-thickness:2px}
+a:active,.linkish:active{color:var(--color-muted)}
+.linkish{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.muted{color:var(--color-muted)}.small{font-size:var(--text-sm)}
+.num,code,td.n{font-family:var(--font-outlier);font-variant-numeric:tabular-nums;font-size:.94em}
+.wrap{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}.apart{justify-content:space-between}
+.stack>*+*{margin-top:var(--space-md)}
+
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm) var(--space-lg);padding-block:var(--space-md) var(--space-xs)}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--color-paper);border-bottom:1px solid var(--color-ink)}
+nav{display:flex;gap:var(--space-lg);overflow-x:auto;scrollbar-width:none}
+nav button{min-height:44px;padding:0;background:none;border:0;color:var(--color-muted);font-weight:500;white-space:nowrap;cursor:pointer;transition:color var(--dur-micro) var(--ease-out)}
+nav button:hover,nav button:active{color:var(--color-ink)}
+nav button[aria-selected=true]{color:var(--color-ink);box-shadow:inset 0 -3px 0 var(--color-accent)}
+nav button:focus-visible{outline-offset:-2px}
+main{padding-block:var(--space-xl) var(--space-2xl)}
+
+.btn{min-height:40px;padding:var(--space-2xs) var(--space-md);background:var(--color-paper-2);border:1px solid var(--color-edge);border-radius:var(--radius-pill);font-weight:500;cursor:pointer;box-shadow:var(--shadow-key);transition:background-color var(--dur-micro) var(--ease-out)}
+.btn:hover{background:var(--color-paper-3)}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--color-accent);color:var(--color-accent-ink);border-color:color-mix(in oklab,var(--color-accent) 78%,var(--color-accent-ink))}
+.btn.main:hover{background:color-mix(in oklab,var(--color-accent) 90%,var(--color-accent-ink))}
+.btn.stop{background:var(--color-error);color:var(--color-on-error);border-color:var(--color-error)}
+.btn:disabled,.btn:disabled:hover{background:var(--color-paper-3);color:var(--color-muted);border-color:var(--color-rule);box-shadow:none;opacity:.8;cursor:not-allowed;transform:none}
+input,select,textarea{min-height:40px;padding:var(--space-xs) var(--space-sm);background:var(--color-paper-2);border:1px solid var(--color-edge);border-radius:var(--radius-pill);max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--color-muted);opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:-1px}
+label.f{display:grid;gap:var(--space-2xs);font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
+label.f>*{width:100%;font-size:var(--text-md);font-weight:400;color:var(--color-ink)}
+.pill{display:inline-block;padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-chip);background:var(--color-paper-3);font-size:var(--text-sm);font-weight:500;white-space:nowrap}
+.pill.good{background:var(--color-green-soft);color:var(--color-green)}.pill.bad{background:var(--color-error-soft);color:var(--color-error)}.pill.warn{background:var(--color-accent-soft)}
+.note{padding:var(--space-sm) var(--space-md);background:var(--color-paper-3);border-radius:var(--radius-pill);max-width:75ch}
+.note.bad{background:var(--color-error-soft);color:var(--color-error)}.note.warn{background:var(--color-accent-soft)}
+.empty{padding:var(--space-lg) 0;color:var(--color-muted)}
+
+table{width:100%;border-collapse:collapse}
+th{padding:var(--space-xs) var(--space-md) var(--space-xs) 0;border-bottom:1px solid var(--color-ink);font-size:var(--text-sm);font-weight:500;color:var(--color-muted);text-align:left;white-space:nowrap}
+td{padding:var(--space-sm) var(--space-md) var(--space-sm) 0;border-bottom:1px solid var(--color-rule);vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}tr.click:hover{background:var(--color-paper-3)}
+
+.slip{background:var(--color-paper-2);border:1px solid var(--color-head);border-radius:var(--radius-entry);box-shadow:var(--shadow-lift);overflow:hidden}
+.slip-head{padding:var(--space-md);background:var(--color-head);color:var(--color-head-ink)}
+.slip-head .row{font-size:var(--text-sm);color:var(--color-head-muted)}
+.slip-head strong{display:block;margin-top:var(--space-xs);font-family:var(--font-display);font-size:var(--text-3xl);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:var(--color-head)}
+.cells>*{padding:var(--space-sm) var(--space-md);background:linear-gradient(var(--color-grid) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,var(--color-grid) 1px,transparent 1px) 0 0/8px 8px,var(--color-paper-2)}
+.cells .wide{grid-column:1/-1}
+.cells dt{font-size:var(--text-sm);color:var(--color-muted)}.cells dd{margin:0;font-weight:500;overflow-wrap:break-word}
+.cells .blank{font-weight:400}
+.slip-foot{padding:var(--space-md);border-top:1px solid var(--color-head)}
+.slip-foot .btn{width:100%}
+
+#overview{display:grid;gap:var(--space-2xl) var(--space-2xl);grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"lead slip" "charts charts" "does does" "about about"}
+#overview.off{grid-template-areas:"lead slip" "does slip" "about about";grid-template-rows:auto 1fr auto;row-gap:var(--space-xl)}
+#overview.off #charts{display:none}
+#tiles{grid-area:lead}#slip{grid-area:slip;align-self:start}#charts{grid-area:charts}#does{grid-area:does}#about{grid-area:about}
+#tiles .note{margin-bottom:var(--space-md)}
+#tiles .lede{margin-block:var(--space-sm) var(--space-lg);font-size:var(--text-lg);max-width:46ch;color:var(--color-muted)}
+.off #tiles h2{font-size:var(--text-3xl)}
+.sums{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--space-xl);margin-top:var(--space-lg)}
+.lead-fig p{margin-top:var(--space-2xs)}
+.lead-fig b{display:block;font-family:var(--font-display);font-size:var(--text-figure);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lead-fig span{display:block;margin-top:var(--space-xs);font-weight:500}
+.ledger{margin:0;border-top:1px solid var(--color-ink)}
+.ledger>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--space-md);align-items:baseline;padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule)}
+.ledger dt{font-weight:500}.ledger dt small{display:block;font-size:var(--text-sm);font-weight:400;color:var(--color-muted)}
+.ledger dd{margin:0;font-family:var(--font-outlier);font-size:var(--text-lg);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.ledger .total{border-bottom:2px solid var(--color-ink)}.ledger .total dd{font-size:var(--text-2xl)}
+#charts{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-2xl)}
+.plot{margin-top:var(--space-md)}.plot svg{display:block;width:100%;height:auto}
+svg text{fill:var(--color-muted);font-family:var(--font-outlier);font-size:12px}
+svg .mline{fill:var(--color-ink);paint-order:stroke;stroke:var(--color-paper);stroke-width:5px;stroke-linejoin:round}
+.jobs{margin:var(--space-md) 0 0;border-top:1px solid var(--color-ink)}
+.jobs>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:var(--space-md);padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule)}
+.jobs dt{font-weight:500}.jobs dd{margin:0;max-width:70ch}
+#about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-lg) var(--space-2xl);align-items:start}
+#about h2+p{margin-top:var(--space-xs)}
+#about p+p{margin-top:var(--space-md)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+#talk .split{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.dial{padding:var(--space-lg);background:var(--color-head);color:var(--color-head-ink);border-radius:var(--radius-entry)}
+.dial h2{font-size:var(--text-3xl)}.dial p,.dial .muted{color:var(--color-head-muted)}
+.dial>*+*{margin-top:var(--space-md)}
+.dial .btn:not(.main,.stop){color:var(--color-ink)}
+.meter{height:8px;border-radius:var(--radius-chip);background:color-mix(in oklab,var(--color-head-ink) 18%,transparent);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:left}
+.callers{margin-top:var(--space-xl)}
+.sheet{padding:var(--space-lg);background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:var(--radius-card)}
+.log{min-height:320px;max-height:560px;overflow-y:auto}
+.msg{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:var(--space-sm);padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule);overflow-wrap:anywhere}
+.msg small{font-size:var(--text-sm);font-weight:500;color:var(--color-muted);line-height:1.7}.msg.user small{color:var(--color-ink)}
+.msg em{display:block;font-style:normal;font-size:var(--text-sm);color:var(--color-muted)}
+.tool{margin-block:var(--space-xs);padding:var(--space-xs) var(--space-sm);background:var(--color-paper-3);border-radius:var(--radius-chip);font-size:var(--text-sm)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;align-items:end;margin-bottom:var(--space-lg)}
+#desk .split{grid-template-columns:minmax(0,1fr) minmax(0,460px)}
+#desk .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md);margin-block:var(--space-md)}
+.seeds{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md)}
+.step+.step{margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:1px solid var(--color-ink)}
+.result,.toprow{margin-top:var(--space-md)}#rPolicy>*+*,#rClaim>*+*,#rFile>*+*{margin-top:var(--space-sm)}
+.cells label.f>*{background:var(--color-paper-2)}
+
+#money .split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#calcIn{margin-top:var(--space-md);border-top:1px solid var(--color-ink)}
+#calcIn label{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:var(--space-md);align-items:center;padding-block:var(--space-xs);border-bottom:1px solid var(--color-rule)}
+#calcIn input{width:100%;font-family:var(--font-outlier);text-align:right}
+.costbar{margin-top:var(--space-md)}
+.costbar i{display:block;height:20px;margin-top:var(--space-2xs);min-width:2px;background:var(--color-bar);border-radius:0 2px 2px 0}.costbar.now i{background:var(--color-accent)}
+.sources{margin-top:var(--space-xl);padding-top:var(--space-md);border-top:1px solid var(--color-rule);font-size:var(--text-sm);color:var(--color-muted)}
+
+dialog{width:min(760px,calc(100% - var(--space-xl)));max-height:88dvh;padding:var(--space-lg);background:var(--color-paper-2);color:var(--color-ink);border:1px solid var(--color-head);border-radius:var(--radius-entry);box-shadow:var(--shadow-lift)}
+dialog::backdrop{background:var(--color-scrim)}
+dialog ol{margin:0;padding-left:var(--space-lg)}dialog li{padding-block:var(--space-2xs)}
+.checks{margin:0;padding:0;list-style:none}.checks li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:var(--space-sm);padding-block:var(--space-xs);border-bottom:1px solid var(--color-rule)}
+.grow{flex:1;min-width:220px}
+#tip{position:fixed;z-index:20;max-width:260px;padding:var(--space-xs) var(--space-sm);background:var(--color-ink);color:var(--color-paper);border-radius:var(--radius-pill);font-size:var(--text-sm);pointer-events:none}
+.skel{height:1.2em;background:var(--color-paper-3);border-radius:var(--radius-chip)}
+
+@media (max-width:64rem){:root{--gutter:24px}
+#overview{grid-template-columns:minmax(0,1fr) 320px;column-gap:var(--space-xl)}
+.sums{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}
+#charts,#talk .split,#money .split,#about{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+#desk .split{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+@media (max-width:48rem){:root{--gutter:16px;--text-figure:3.25rem}
+main{padding-top:var(--space-lg)}
+#overview{grid-template-columns:minmax(0,1fr);gap:var(--space-xl);grid-template-areas:"lead" "slip" "charts" "does" "about"}
+#overview.off{grid-template-areas:"lead" "slip" "does" "about";grid-template-rows:none}
+.jobs>div{grid-template-columns:minmax(0,1fr);gap:var(--space-2xs)}
+nav button{min-height:48px}.btn,input,select{min-height:44px}
+.dial,.sheet{padding:var(--space-md)}
+#desk .pair{grid-template-columns:minmax(0,1fr)}
+.toolbar>*{width:100%}.toolbar select{flex:1;min-width:0}.toolbar input{order:3;width:100%}
+dialog .apart{flex-wrap:nowrap;align-items:start}
+table.fold thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.fold,table.fold tbody{display:block;border-top:1px solid var(--color-ink)}table.fold tbody{border:0}
+table.fold tr{display:block;padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule)}
+table.fold td{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--space-sm);justify-items:start;padding:var(--space-2xs) 0;border:0;text-align:left;white-space:normal}
+table.fold td::before{content:attr(data-l);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-muted)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="wrap brand">
+  <div><h1>Acko motor claims voice agent</h1><p class="small muted">Mesa School case study. Mock data. Not affiliated with Acko.</p></div>
+  <div class="row"><span id="conn" class="pill">Checking</span></div>
+</header>
+<div class="tabbar"><nav class="wrap" role="tablist" id="tabs" aria-label="Dashboard sections"></nav></div>
+
+<main class="wrap">
+<section id="overview" role="tabpanel" class="off">
+  <div id="tiles"></div>
+  <div id="slip"></div>
+  <div id="charts">
+    <div><h2>Response time per call</h2><p class="small muted">Median wait between the caller stopping and the agent speaking. The slowest call is orange. Click a bar to open the call.</p><div class="plot" id="chLat"></div></div>
+    <div><h2>Calls per day</h2><p class="small muted">Indian time. The latest day is orange.</p><div class="plot" id="chDays"></div></div>
+  </div>
+  <div id="does">
+    <h2>What the agent does</h2>
+    <dl class="jobs">
+      <div><dt>Every call</dt><dd>Asks for policy number and date of birth, then runs <code>verify_policy</code></dd></div>
+      <div><dt>New claim</dt><dd>Takes the date, damage type and what happened, reads it back, and runs <code>file_claim</code> after a clear yes</dd></div>
+      <div><dt>Claim status</dt><dd>Runs <code>get_claim_status</code>, then gives status, next step and missing documents</dd></div>
+      <div><dt>Human needed</dt><dd>Injury, dispute or two failed checks. Today the agent says the handover line and the call ends; no real transfer is set up</dd></div>
+    </dl>
+  </div>
+  <div id="about">
+    <div><h2>About Acko</h2>
+      <p>Acko is an Indian digital insurer. It sells car, bike and health insurance online, direct to customers. Founded in 2016 by Varun Dua and Ruchi Deepak, and preparing for an IPO.</p>
+      <p class="small muted">These figures are for Acko General Insurance as a whole, not motor only. Source: <a target="_blank" rel="noopener" href="https://inc42.com/?p=557645">Inc42, FY26 results</a>. Claim calls per month: no public figure found.</p></div>
+    <dl class="ledger">
+      <div><dt>Net claims incurred, FY26<small>Up 19.2%</small></dt><dd>₹1,270.7 Cr</dd></div>
+      <div><dt>Total income, FY26<small>Up 25.6%</small></dt><dd>₹2,183 Cr</dd></div>
+      <div><dt>Claims to premium ratio, FY26<small>69.95% in FY25</small></dt><dd>66.3%</dd></div>
+      <div><dt>Net profit, FY26<small>₹193.4 Cr loss in FY25</small></dt><dd>₹43.6 Cr</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="talk" role="tabpanel" hidden>
+  <div class="split">
+    <div>
+      <div class="dial">
+        <h2>Talk to the agent</h2>
+        <p>A live voice call through your microphone. It uses your Bolna credit.</p>
+        <div class="row"><button type="button" class="btn main" id="callBtn">Start call</button><button type="button" class="btn" id="muteBtn" hidden>Mute</button><span id="callState" role="status"></span></div>
+        <div id="callErr" class="note bad" hidden></div>
+        <div><div class="small muted">Agent voice level</div><div class="meter"><i id="vol"></i></div></div>
+      </div>
+      <div class="callers"><h2>Details to use as the caller</h2>
+      <table class="fold result"><thead><tr><th>Say this</th><th>Date of birth</th><th>To test</th></tr></thead><tbody>
+        <tr><td data-l="Say this">Suresh, POL-100101</td><td data-l="Date of birth">22 May 1980</td><td data-l="To test">File a new claim</td></tr>
+        <tr><td data-l="Say this">Kavita, POL-100102</td><td data-l="Date of birth">3 Sept 1987</td><td data-l="To test">Status of CLM-5002</td></tr>
+        <tr><td data-l="Say this">Mohan, POL-100105</td><td data-l="Date of birth">3 March 1969</td><td data-l="To test">Lapsed policy, cannot file</td></tr>
+        <tr><td data-l="Say this">POL-999999</td><td data-l="Date of birth">Any</td><td data-l="To test">Policy not found</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="sheet"><h2>Live transcript</h2><div class="log" id="live"><div class="empty">The conversation appears here while you talk.</div></div></div>
+  </div>
+</section>
+
+<section id="calls" role="tabpanel" hidden>
+  <div class="toolbar"><div><h2>Calls</h2><p class="small muted" id="callsSub"></p></div>
+    <div class="row"><select id="fOutcome" aria-label="Filter by outcome"></select><input id="fText" type="search" placeholder="Search transcripts" aria-label="Search transcripts"><button type="button" class="btn" id="refresh">Refresh</button></div></div>
+  <div id="callTable"></div>
+</section>
+
+<section id="desk" role="tabpanel" hidden>
+  <div class="split">
+    <div>
+      <div class="step">
+        <h2>1. Verify a policy</h2><p class="small muted">The same claim API the bot calls. Pick a test record or type your own.</p>
+        <div class="seeds" id="seeds"></div>
+        <form id="fPolicy"><div class="pair"><label class="f">Policy number<input name="policy_number" required placeholder="POL-100102" autocomplete="off"></label>
+        <label class="f">Date of birth<input name="dob" type="date" required></label></div><button class="btn main">Verify</button></form>
+        <div id="rPolicy" class="result" aria-live="polite"></div>
+      </div>
+      <div class="step">
+        <h2>2. Check a claim</h2><p class="small muted">Works after a policy is verified, as on the call.</p>
+        <form id="fClaim" class="row toprow"><input name="claim_id" required placeholder="CLM-5002" aria-label="Claim ID" autocomplete="off"><button class="btn" disabled>Check status</button></form>
+        <div id="rClaim" class="result" aria-live="polite"></div>
+      </div>
+    </div>
+    <div>
+      <form id="fFile" class="slip">
+        <div class="slip-head"><h2>3. File a claim</h2><div class="row" id="slipFor">Needs a verified, active policy</div></div>
+        <div class="cells"><label class="f">Incident date<input type="date" name="incident_date" required></label>
+        <label class="f">Damage type<select name="damage_type"><option>collision</option><option>theft</option><option>flood</option><option>fire</option><option>glass</option><option>other</option></select></label>
+        <label class="f wide">What happened<textarea name="description" rows="3" required placeholder="Rear bumper hit by a bike at a signal."></textarea></label></div>
+        <div class="slip-foot"><button class="btn" disabled>Read back</button></div>
+      </form>
+      <p class="small muted result">The API returns a claim number but saves nothing.</p>
+      <div id="rFile" class="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tests" role="tabpanel" hidden>
+  <div class="toolbar"><div><h2>Test plan</h2><p class="small muted" id="testSub"></p></div>
+    <select id="fTest" aria-label="Filter tests"><option value="all">All tests</option><option value="todo">Phone test not done</option><option value="pass">Phone pass</option><option value="fail">Phone fail</option></select></div>
+  <div id="testTable"></div>
+</section>
+
+<section id="money" role="tabpanel" hidden>
+  <div class="split">
+    <div><h2>Change the numbers</h2><p class="small muted" id="calcNote"></p><div id="calcIn"></div></div>
+    <div class="sheet"><div id="calcOut"></div>
+      <h3 class="result">Monthly cost</h3><p class="small muted">Same calls, with and without the agent</p><div id="chCost"></div></div>
+  </div>
+  <p class="sources">Where the starting numbers come from: 50,000 calls a month, ₹80 per human call and ₹8 per AI call are the illustration in a voicebot vendor’s article, not Acko data (<a target="_blank" rel="noopener" href="https://cyfuture.ai/blog/ai-voicebot-for-insurance-how-bfsi-companies-cut-call-costs-by-60">Cyfuture AI</a>). The share handled by the agent, setup cost and dollar rate are estimates. In your pitch, mark each one “estimate” or replace it with your own source.</p>
+</section>
+</main>
+
+<dialog id="dCall" aria-labelledby="dcTitle"><div class="stack"><div class="row apart"><h2 id="dcTitle"></h2><button type="button" class="btn" data-close>Close</button></div><div id="dcBody" class="stack"></div></div></dialog>
+<div id="tip" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js" integrity="sha384-1zt/+hvN2dllTTC9DPNXfPrzLlCGtAgGX7sMObcI0t2LOW2juqMWBREw8ggQy0sN" crossorigin="anonymous"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const secs=ms=>ms==null?'–':(ms/1000).toFixed(1)+' s', dur=s=>s?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`:'–';
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+// Bolna sends UTC; some timestamps have no zone suffix
+const when=t=>new Date(/Z|[+-]\d\d:?\d\d$/.test(t)?t:t.replace(' ','T')+'Z');
+const IST={timeZone:'Asia/Kolkata'}, dayKey=d=>d.toLocaleDateString('en-CA',IST);
+const SETUP='Add BOLNA_API_KEY and BOLNA_AGENT_ID to dashboard/.env, then restart the dashboard.';
+/* The public copy is static: publish.py saves the replies in data.json, so no key is online. */
+const PUBLIC=document.documentElement.dataset.mode==='public';let saved;
+async function savedApi(path,body){
+  saved??=fetch('data.json').then(r=>r.json());const d=await saved,[p,q]=path.split('?'),v=new URLSearchParams(q);
+  if(body)throw Error('Filing is off on this public copy, because it needs the private class key. The agent files claims on a call.');
+  const hit=p==='policy'?d.policies[v.get('policy_number').toUpperCase()+' '+v.get('dob')]:p==='claim'?d.claims[v.get('claim_id').toUpperCase()]:d[p];
+  if(!hit)throw Error('This public copy only has the saved test records. Pick one of the four names above.');return hit}
+async function api(path,body){
+  if(PUBLIC)return savedApi(path,body);
+  let r;try{r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'x-dashboard':'1',...(body&&{'Content-Type':'application/json'})},body:body&&JSON.stringify(body)})}
+  catch{throw Error('The dashboard server is not running. Start it again and reload.')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Something went wrong. Check the values and try again.');return j}
+const S={status:{},calls:null,err:null,tests:[],policy:null,ready:false};
+
+/* tabs */
+const TABS=[['overview','Overview'],['talk','Talk to agent'],['calls','Calls'],['desk','Claims desk'],['tests','Tests'],['money','Business case']].filter(t=>!PUBLIC||t[0]!=='talk');
+$('#tabs').innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" id="tab-${id}" aria-controls="${id}">${n}</button>`).join('');
+function show(id){if(!TABS.some(t=>t[0]===id))id='overview';$$('main>section').forEach(s=>s.hidden=s.id!==id);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));draw()}
+$('#tabs').onclick=e=>{const t=e.target.dataset.tab;if(t)location.hash=t};
+onhashchange=()=>{show(location.hash.slice(1));scrollTo(0,0)};
+
+/* tooltip */
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]'),el=$('#tip');el.hidden=!t;if(t){el.textContent=t.dataset.tip;el.style.left=Math.min(e.clientX+12,innerWidth-el.offsetWidth-8)+'px';el.style.top=(e.clientY+16+el.offsetHeight>innerHeight?e.clientY-el.offsetHeight-10:e.clientY+16)+'px'}});
+
+/* column chart: one series, direct hover, optional click */
+function columns(box,data,{fmt,line,lineLabel,every=1}){
+  const W=Math.max(300,box.clientWidth||480),H=240,L=44,B=26,T=line?32:14,max=Math.max(...data.map(d=>d.v),line||0)||1;
+  const raw=max/4,p=10**Math.floor(Math.log10(raw)),step=Math.max(fmt.whole?1:0,[1,2,5,10].find(k=>k*p>=raw)*p),top=Math.ceil(max/step)*step;
+  const y=v=>T+(H-T-B)*(1-v/top),bw=(W-L)/data.length,w=Math.min(24,bw*.66);let s='';
+  for(let v=0;v<=top+1e-9;v+=step)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--color-rule)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  data.forEach((d,i)=>{const x=L+bw*i+(bw-w)/2,h=y(0)-y(d.v),r=Math.min(2,h,w/2);
+    if(h>0)s+=`<path d="M${x},${y(0)}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z" fill="var(--color-${d.hi?'accent':'bar'})"/>`;
+    if(i%every===0)s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(d.l)}</text>`;
+    s+=`<rect x="${L+bw*i}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="${esc(d.tip)}" ${d.id?`data-call="${esc(d.id)}" style="cursor:pointer"`:''}/>`});
+  if(line)s+=`<line x1="${L}" x2="${W}" y1="${y(line)}" y2="${y(line)}" stroke="var(--color-ink)" pointer-events="none"/><text x="${W-2}" y="12" text-anchor="end" class="mline">${lineLabel}</text>`;
+  box.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(data.map(d=>d.tip).join('; '))}">${s}</svg>`}
+const whole=v=>v.toLocaleString('en-IN');whole.whole=true;
+
+/* overview */
+const spoke=x=>x.duration>0;
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const now=()=>S.status.as_of?new Date(S.status.as_of):new Date();
+const period=()=>PUBLIC?`7 days to ${stamp(now())[0]}`:'The last 7 days';
+const row=(l,v,s,c='')=>`<div class="${c}"><dt>${l}${s?`<small>${s}</small>`:''}</dt><dd>${v}</dd></div>`;
+const cell=(l,v,c='')=>`<div class="${c}"><dt>${l}</dt><dd>${v}</dd></div>`;
+const blank=t=>`<span class="blank muted">${t}</span>`;
+const stamp=d=>[d.toLocaleDateString('en-IN',{...IST,day:'numeric',month:'short'}),d.toLocaleTimeString('en-IN',{...IST,hour:'numeric',minute:'2-digit'})];
+function drawSlip(x){
+  if(!x)return `<div class="slip"><div class="slip-head"><div class="row">Claim slip</div><strong>What one call fills in</strong></div><dl class="cells">${cell('Policy number',blank('Asked first'))+cell('Date of birth',blank('Must match the policy'))+cell('Incident date',blank('New claims only'))+cell('Damage type',blank('Collision, theft, glass'))+cell('What happened',blank('In the caller’s own words'),'wide')+cell('Read back',blank('Filed only after a clear yes'),'wide')}</dl></div>`;
+  const [day,time]=stamp(when(x.created_at));
+  return `<div class="slip"><div class="slip-head"><div class="row apart"><span>Latest call</span><span class="num">${day}</span></div><strong>${time}</strong></div><dl class="cells">${cell('Outcome',`<span class="pill ${OUT[x.outcome]}">${esc(x.outcome)}</span>`)+cell('Rule checks',checkPill(x))+cell('Length',`<span class="num">${dur(x.duration)}</span>`)+cell('Median response',`<span class="num">${secs(x.duration?median(x.latency):null)}</span>`)+cell('Tools used',x.tools.map(t=>`<code>${esc(t.tool_name)}</code>`).join(', ')||blank('None'),'wide')}</dl><div class="slip-foot"><button type="button" class="btn" data-call="${esc(x.id)}">Read this call</button></div></div>`}
+function drawOverview(){
+  const c=S.calls||[],talked=c.filter(x=>x.duration>0),conv=c.filter(spoke),lat=talked.flatMap(x=>x.latency),on=c.length>0,wait=!S.err&&(!S.ready||(S.status.agent_id&&!S.calls));
+  $('#overview').classList.toggle('off',!on);
+  $('#slip').innerHTML=drawSlip(talked[0]||conv[0]);
+  if(!on){const say=(h,p,b)=>`<h2>${h}</h2><p class="lede">${p}</p>${b}`;
+    $('#tiles').innerHTML=wait?'<h2>Loading calls</h2><p class="lede">Reading the last 7 days from Bolna. The first load takes a few seconds.</p><div class="skel"></div>'
+     :S.err?say('Calls did not load',esc(S.err),'<button type="button" class="btn main" onclick="location.reload()">Reload</button>')
+     :!S.status.agent_id?say('Bolna is not set up',SETUP,'')
+     :say('No calls in the last 7 days','The agent is connected. Make the first call from this page.','<button type="button" class="btn main" onclick="location.hash=\'talk\'">Talk to the agent</button>');
+    return}
+  const has=conv.length,n=o=>conv.filter(x=>x.outcome===o).length,tools=conv.flatMap(x=>x.tools),failed=tools.filter(t=>!t.ok&&![404,409,422].includes(t.code)).length;
+  const done=conv.filter(x=>['Claim filed','Status given','Handed to human','Lapsed, not filed'].includes(x.outcome)).length,cost=talked.reduce((a,x)=>a+x.cost_cents,0)/100;
+  $('#tiles').innerHTML=`${S.err?`<p class="note bad">${esc(S.err)}</p>`:''}<h2>${period()}</h2><div class="sums"><div class="lead-fig"><b>${has?Math.round(done/has*100)+'%':'–'}</b><span>Reached an outcome</span><p class="small muted">${has?`${done} of ${has} calls ended with a claim filed, a status given, a handover or a lapsed policy explained`:'No conversations yet'}</p></div><dl class="ledger">${
+    row('Calls',c.length,`${has} with a conversation`)+row('Claims filed',has?n('Claim filed'):'–',has?`${n('Status given')} status, ${n('Handed to human')} handover`:'')
+    +row('Median response',lat.length?secs(median(lat)):'–',lat.length?`Worst ${secs(Math.max(...lat))}`:'')
+    +row('Cost per call',talked.length?'$'+(cost/talked.length).toFixed(3):'–',talked.length?`$${cost.toFixed(2)} for ${plural(talked.length,'call')}`:'From calls only')
+    +row('Tool failures',has?failed:'–',`Of ${tools.length} tool calls, not counting “not found”`)}</dl></div>`;
+  const days=[...Array(7)].map((_,i)=>new Date(now()-(6-i)*864e5));
+  columns($('#chDays'),days.map((d,i)=>{const on=c.filter(x=>dayKey(when(x.created_at))===dayKey(d)),v=on.length,l=stamp(d)[0];return{v,l,hi:i===6,tip:`${l}: ${plural(v,'call')}`}}),{fmt:whole,every:$('#chDays').clientWidth<420?2:1});
+  const L=talked.filter(x=>x.latency.length).slice(0,20).reverse(),worst=Math.max(...L.map(x=>median(x.latency)));
+  if(!L.length)$('#chLat').innerHTML='<div class="empty">No response times yet. They come from voice calls.</div>';
+  else columns($('#chLat'),L.map(x=>{const [d,t]=stamp(when(x.created_at)),m=median(x.latency);return{v:m/1000,l:d,hi:L.length>1&&m===worst,id:x.id,tip:`${d}, ${t}, ${x.outcome}: median ${secs(m)}, worst ${secs(Math.max(...x.latency))}`}}),
+    {fmt:v=>+v.toFixed(2)+' s',line:median(lat)/1000,lineLabel:'Line: median of all replies, '+secs(median(lat)),every:Math.ceil(L.length/6)})}
+
+/* calls */
+const OUT={'Claim filed':'good','Status given':'good','Lapsed, not filed':'good','Handed to human':'','No outcome':'warn','In progress':''};
+$('#fOutcome').innerHTML=['All outcomes',...Object.keys(OUT)].map(o=>`<option>${o}</option>`).join('');
+const checkPill=x=>x.checks.length?(x.checks.every(k=>k.ok)?'<span class="pill good">Passed</span>':`<span class="pill bad">${x.checks.filter(k=>!k.ok).length} to review</span>`):'<span class="muted">–</span>';
+function drawCalls(){
+  const f=$('#fOutcome').value,q=$('#fText').value.toLowerCase(),all=S.calls||[];
+  const c=all.filter(x=>(f==='All outcomes'||x.outcome===f)&&(!q||x.items.some(i=>(i.text||i.tool_name||'').toLowerCase().includes(q))));
+  $('#callsSub').textContent=S.calls?`${c.length} of ${S.total} phone calls, ${period().replace('The','the')}. Click one to read it.`:'Last 7 days';
+  $('#callTable').innerHTML=S.err?`<div class="note bad">${esc(S.err)}</div>`:c.length?`<table class="fold"><thead><tr><th>When</th><th>Outcome</th><th>Rule checks</th><th>Tools used</th><th class="n">Length</th><th class="n">Median response</th><th class="n">Cost</th></tr></thead><tbody>${c.map(x=>`<tr class="click" data-call="${esc(x.id)}"><td data-l="When"><button type="button" class="linkish">${esc(when(x.created_at).toLocaleString('en-IN',{...IST,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</button></td><td data-l="Outcome"><span class="pill ${OUT[x.outcome]}">${esc(x.outcome)}</span></td><td data-l="Rule checks">${checkPill(x)}</td><td data-l="Tools used"><span>${x.tools.map(t=>`<code>${esc(t.tool_name)}</code>`).join(', ')||'<span class="muted">None</span>'}</span></td><td class="n" data-l="Length">${dur(x.duration)}</td><td class="n" data-l="Median response">${secs(x.duration?median(x.latency):null)}</td><td class="n" data-l="Cost">$${(x.cost_cents/100).toFixed(3)}</td></tr>`).join('')}</tbody></table>`
+   :`<div class="empty">${!S.status.agent_id?SETUP:!S.calls?'Loading calls.':all.length?'No calls match.':'No calls in this period.'}</div>`}
+function openCall(id){const x=S.calls.find(c=>c.id===id);if(!x)return;
+  $('#dcTitle').textContent=when(x.created_at).toLocaleString('en-IN',{...IST,dateStyle:'medium',timeStyle:'short'});
+  $('#dcBody').innerHTML=`<p class="row"><span class="pill ${OUT[x.outcome]}">${esc(x.outcome)}</span><span class="muted">${dur(x.duration)} long${x.channel?', '+esc(x.channel):''}${x.ended?', ended: '+esc(x.ended.replaceAll('_',' ')):''}</span></p>
+  ${x.error?`<div class="note bad">${esc(x.error)}</div>`:''}
+  ${x.duration&&x.latency.length?`<p class="small muted">${x.latency.length} timed replies. Median ${secs(median(x.latency))}, worst ${secs(Math.max(...x.latency))}.</p>`:''}
+  ${x.checks.length?`<h3>Rule checks</h3><p class="small muted">Read automatically from the transcript. Read the call before you rely on them.</p><ul class="checks">${x.checks.map(k=>`<li><span><span class="pill ${k.ok?'good':'bad'}">${k.ok?'Pass':'Review'}</span></span><span>${esc(k.rule)}${k.note?` <span class="muted small">${esc(k.note)}</span>`:''}</span></li>`).join('')}</ul>`:''}
+  <div><h3>Conversation</h3>${x.detail_missing?'<p class="small muted">Bolna gave no tool or timing details for this call, so the outcome may be incomplete.</p>':''}
+  ${x.items.map(i=>i.kind==='message'?`<div class="msg ${i.role==='user'?'user':'agent'}"><small>${i.role==='user'?'Caller':'Agent'}</small><span>${esc(i.text)}${i.interrupted?'<em>Spoke over the agent</em>':''}${i.missed?'<em>Not heard by the agent</em>':''}</span></div>`:i.kind==='function_call'?`<div class="tool"><code>${esc(i.tool_name)}</code> ${i.ok?'worked':'returned an error'}${i.code?` (${esc(i.code)})`:''}${i.ms!=null?`, ${secs(i.ms)}`:''}</div>`:`<div class="small muted">${esc(i.text)}</div>`).join('')||'<div class="empty">Nothing was said on this call.</div>'}`+'</div>';
+  $('#dCall').showModal()}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-call]');if(r)openCall(r.dataset.call);if(e.target.closest('[data-close]'))e.target.closest('dialog').close()});
+$('#fOutcome').onchange=$('#fText').oninput=drawCalls;
+let loading=false;
+async function loadCalls(){if(!S.status.agent_id||loading)return;loading=true;$('#refresh').disabled=true;const agent=S.status.agent_id;
+  try{const r=await api('calls');if(agent===S.status.agent_id){S.calls=r.calls;S.total=r.total;S.err=null}}catch(e){S.err=e.message}
+  loading=false;$('#refresh').disabled=false;draw()}
+$('#refresh').onclick=loadCalls;if(PUBLIC)$('#refresh').hidden=true;else setInterval(()=>{if(!document.hidden)loadCalls()},30000);
+
+function drawConn(){const s=S.status,p=$('#conn');p.textContent=s.agent_id?s.agent_name:'Bolna not set up';p.className='pill '+(s.agent_id?'good':'warn')}
+
+/* live web call */
+let call=null;
+const CS={idle:'',connecting:'Connecting',ringing:'Ringing',active:'On the call',ended:'Call ended'};
+function callUI(st){const on=['connecting','ringing','active'].includes(st);$('#callState').textContent=CS[st]||'';$('#callBtn').textContent=on?'End call':'Start call';$('#callBtn').className='btn '+(on?'stop':'main');$('#muteBtn').hidden=st!=='active';if(!on){$('#vol').style.transform='scaleX(0)';$('#muteBtn').textContent='Mute'}}
+const callErr=m=>{$('#callErr').hidden=!m;$('#callErr').textContent=m||''};
+$('#callBtn').onclick=async()=>{
+  if(call&&['connecting','ringing','active'].includes(call.getState()))return call.stop();
+  callErr();if(!S.status.agent_id)return callErr(SETUP);
+  if(!window.BolnaWebCall)return callErr('The Bolna call script did not load. Check your internet and reload.');
+  const Call=window.BolnaWebCall.BolnaWebCall||window.BolnaWebCall;let why='';
+  call=new Call({getSession:async()=>{try{return await api('bolna-session',{})}catch(e){why=e.message;throw e}},transcript:'final'});
+  call.on('state-change',callUI);
+  call.on('volume-level',v=>$('#vol').style.transform=`scaleX(${Math.min(1,v)})`);
+  call.on('call-end',()=>{callUI('ended');[4000,15000].forEach(t=>setTimeout(loadCalls,t))});
+  call.on('error',e=>{callErr(e.code==='microphone_denied'?'The microphone is blocked. Allow it for this page in your browser, then start again.':e.code==='at_capacity'?(e.scope==='not_enabled'?'Web calls are not switched on for this Bolna account.':'All lines are busy. Try again shortly.'):why||e.message)});
+  call.on('transcript',()=>{const box=$('#live');box.replaceChildren(...call.getTranscript().map(l=>{const d=document.createElement('div'),s=document.createElement('small');d.className='msg '+(l.role==='user'?'user':'agent');s.textContent=l.role==='user'?'You':'Agent';const b=document.createElement('span');b.textContent=l.text;d.append(s,b);return d}));box.scrollTop=box.scrollHeight});
+  $('#live').innerHTML='<div class="empty">Waiting for the agent to speak.</div>';callUI('connecting');
+  try{await call.start()}catch(e){if($('#callErr').hidden)callErr(why||e.message);callUI('idle')}};
+$('#muteBtn').onclick=()=>{const m=!call.isMuted();call.setMuted(m);$('#muteBtn').textContent=m?'Unmute':'Mute'};
+
+/* claims desk */
+const SEEDS=[['Suresh','POL-100101','1980-05-22'],['Kavita','POL-100102','1987-09-03'],['Mohan (lapsed)','POL-100105','1969-03-03'],['Unknown policy','POL-999999','1990-01-01']];
+$('#seeds').innerHTML=SEEDS.map((s,i)=>`<button type="button" class="btn" data-seed="${i}">${s[0]}</button>`).join('');
+$('#seeds').onclick=e=>{const s=SEEDS[e.target.dataset.seed];if(!s)return;const f=$('#fPolicy');f.policy_number.value=s[1];f.dob.value=s[2];f.requestSubmit()};
+const says=b=>`<p class="note">Agent would say: “${esc(b.message)}”</p>`;
+const pretty=s=>esc(String(s).replaceAll('_',' '));
+function gate(){const p=S.policy,live=!!p&&p.policy_status==='active';$('#fPolicy button').classList.toggle('main',!live);$('#fFile button').classList.toggle('main',live);$('#slipFor').textContent=live?`For ${p.holder_name}, ${p.policy_number}`:p?'This policy is not active, so a claim cannot be filed':'Needs a verified, active policy';$('#fClaim button').disabled=!p;$('#fFile button').disabled=!(p&&p.policy_status==='active')}
+let vseq=0;
+$('#fPolicy').onsubmit=async e=>{e.preventDefault();const f=e.target,my=++vseq,out=$('#rPolicy');S.policy=null;gate();$('#rClaim').innerHTML=$('#rFile').innerHTML='';out.textContent='Checking';
+  try{const r=await api('policy?'+new URLSearchParams({policy_number:f.policy_number.value.trim(),dob:f.dob.value})),b=r.body;if(my!==vseq)return;
+    if(b.verified){S.policy=b;out.innerHTML=`<p class="row"><span class="pill good">Verified</span><span class="pill ${b.policy_status==='active'?'good':'bad'}">${pretty(b.policy_status)}</span></p><p><b>${esc(b.holder_name)}</b>, <span class="num">${esc(b.policy_number)}</span><br>${esc(b.vehicle)}<br>Valid till ${esc(b.valid_till)}</p><p>${b.open_claims?.length?'Open claims: '+b.open_claims.map(c=>`<button type="button" class="linkish" data-claim="${esc(c.claim_id)}">${esc(c.claim_id)}</button> (${pretty(c.status)})`).join(', '):'No open claims.'}</p>${says(b)}`}
+    else out.innerHTML=`<p><span class="pill bad">${r.code===404?'Not found':'Not verified'}</span></p>${says(b)}`;gate()}
+  catch(x){if(my===vseq)out.innerHTML=`<div class="note bad">${esc(x.message)}</div>`}};
+$('#rPolicy').onclick=e=>{const c=e.target.dataset.claim;if(c){$('#fClaim').claim_id.value=c;$('#fClaim').requestSubmit()}};
+$('#fClaim').onsubmit=async e=>{e.preventDefault();const p=S.policy;if(!p)return;const out=$('#rClaim');out.textContent='Checking';
+  try{const r=await api('claim?'+new URLSearchParams({claim_id:e.target.claim_id.value.trim()})),b=r.body;if(p!==S.policy)return;
+    if(r.code!==200)out.innerHTML=`<p><span class="pill bad">${r.code===404?'Not found':'Error '+esc(r.code)}</span></p>${says(b)}`;
+    else if(b.policy_number!==p.policy_number)out.innerHTML='<div class="note warn">This claim belongs to another policy. The agent must not read it out.</div>';
+    else out.innerHTML=`<p><b>${esc(b.claim_id)}</b> <span class="pill">${pretty(b.status)}</span></p><p>Incident: ${esc(b.incident_date)}<br>Last update: ${esc(b.last_update)}<br>Next step: ${esc(b.next_step)}<br>Documents pending: ${esc((b.documents_pending||[]).join(', ')||'none')}</p>${says(b)}`}
+  catch(x){out.innerHTML=`<div class="note bad">${esc(x.message)}</div>`}};
+$('#fFile').incident_date.max=dayKey(new Date());
+$('#fFile').onsubmit=e=>{e.preventDefault();const p=S.policy;if(!p)return;const f=e.target,d={policy_number:p.policy_number,incident_date:f.incident_date.value,damage_type:f.damage_type.value,description:f.description.value.trim()};
+  const out=$('#rFile');out.innerHTML=`<div class="note">Policy ${esc(d.policy_number)}, ${esc(d.damage_type)} on ${esc(d.incident_date)}: “${esc(d.description)}”. Is this correct?</div><p class="row"><button type="button" class="btn main" id="yes">Yes, file it</button><button type="button" class="btn" id="no">No, change it</button></p>`;
+  $('#no').onclick=()=>out.innerHTML='';
+  $('#yes').onclick=async()=>{out.textContent='Filing';try{const r=await api('claim',d),b=r.body;out.innerHTML=r.code===200?`<p><span class="pill good">Registered</span> <b>${esc(b.claim_id)}</b></p>${says(b)}`:`<p><span class="pill bad">Not filed (${esc(r.code)})</span></p>${says(b)}`}catch(x){out.innerHTML=`<div class="note bad">${esc(x.message)}</div>`}}};
+$('#fFile').oninput=()=>$('#rFile').innerHTML='';
+
+/* tests: chat results come from evals/test_log.md, voice results are kept in this browser */
+const HEARD={6:'pass'}; // test 6 was run by phone on 23 Dec 2026, 1:15 pm: lapsed policy, not filed
+let voice={...HEARD};if(!PUBLIC)try{Object.assign(voice,JSON.parse(localStorage.voice||'{}'))}catch{}
+function drawTests(){const t=S.tests,f=$('#fTest').value,n=v=>t.filter(x=>voice[x.n]===v).length,chat=t.filter(x=>x.result.startsWith('PASS')).length;
+  $('#testSub').textContent=t.length?`Chat: ${chat} of ${t.length} passed (from evals/test_log.md). Phone: ${n('pass')} pass, ${n('fail')} fail, ${t.length-n('pass')-n('fail')} to do.`:'No rows found in evals/test_log.md.';
+  const rows=t.filter(x=>f==='all'||(voice[x.n]||'todo')===f);
+  $('#testTable').innerHTML=rows.length?`<table class="fold"><thead><tr><th>No.</th><th>Caller</th><th>Agent must</th><th>Chat result</th><th>Phone call</th></tr></thead><tbody>${rows.map(x=>`<tr><td data-l="No." class="num">${esc(x.n)}</td><td data-l="Caller"><span><b>${esc(x.scenario)}</b><br><span class="muted">${esc(x.input)}</span></span></td><td data-l="Agent must"><span>${esc(x.expected)}</span></td><td data-l="Chat result"><span class="pill ${x.result.startsWith('PASS')?'good':'warn'}" title="${esc(x.actual)}">${esc(x.result.replace(/\s*\(.*/,'').toLowerCase().replace(/^./,c=>c.toUpperCase()))}</span></td><td data-l="Phone call">${PUBLIC?(voice[x.n]==='pass'?'<span class="pill good">Pass</span>':'<span class="muted">Not done</span>'):`<select data-voice="${esc(x.n)}" aria-label="Voice result for test ${esc(x.n)}">${[['todo','Not done'],['pass','Pass'],['fail','Fail']].map(o=>`<option value="${o[0]}" ${(voice[x.n]||'todo')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No tests match.</div>'}
+$('#fTest').onchange=drawTests;$('#testTable').onchange=e=>{const n=e.target.dataset.voice;if(n){voice[n]=e.target.value;localStorage.voice=JSON.stringify(voice);drawTests()}};
+
+/* business case */
+const IN=[['calls','Claim calls per month',50000,1000],['human','Cost of one human call (₹)',80,1],['ai','Cost of one AI call (₹)',8,.5],['share','Calls the agent finishes (%)',50,1],['fixed','Monthly running cost (₹)',400000,10000],['setup','One-time setup cost (₹)',1000000,50000],['fx','Rupees per US dollar',90,.5]];
+$('#calcIn').innerHTML=IN.map(([k,l,v,s])=>`<label>${l}<input type="number" min="0" ${k==='share'?'max="100"':''} step="${s}" id="c_${k}" value="${v}"></label>`).join('');
+$('#calcIn').oninput=drawMoney;
+function drawMoney(){const g=k=>Math.max(0,+$('#c_'+k).value||0),share=Math.min(100,g('share'))/100,before=g('calls')*g('human'),after=g('calls')*g('ai')+g('calls')*(1-share)*g('human')+g('fixed'),save=before-after;
+  const talked=(S.calls||[]).filter(x=>x.duration>0&&x.cost_cents>0);
+  if(talked.length){const live=talked.reduce((a,x)=>a+x.cost_cents,0)/100/talked.length*g('fx');$('#calcNote').innerHTML=`${talked.length===1?`Your one real call cost ${inr2(live)}.`:`Your ${talked.length} real calls cost ${inr2(live)} each on average.`} <button type="button" class="linkish" id="useLive">Use that as the AI cost</button>`;$('#useLive').onclick=()=>{$('#c_ai').value=live.toFixed(2);drawMoney()}}
+  else $('#calcNote').textContent='All starting values are estimates. After your first calls you can use the real AI cost here.';
+  const per=g('calls')?after/g('calls'):0,be=g('calls')&&g('human')?(g('calls')*g('ai')+g('fixed'))/before*100:null;
+  $('#calcOut').innerHTML=`<div class="lead-fig"><span>${save>=0?'Monthly saving':'Monthly loss'}</span><b>${inr(Math.abs(save))}</b><p class="small muted">${before?`${Math.round(Math.abs(save)/before*100)}% ${save>=0?'below':'above'} today`:''}</p></div><dl class="ledger result">${row('Payback',save>0?(g('setup')/save).toFixed(1)+' months':'Never',save>0?'To recover the setup cost':'At these numbers')+row('Cost per call',inr2(per),`${inr2(g('human'))} today`)+row('Break-even',be==null?'–':be>100?'Not possible':Math.ceil(be)+'%','Share the agent must finish')}</dl>`;
+  const m=Math.max(before,after)||1,bar=(l,v,c)=>`<div class="costbar ${c}"><div class="row apart"><span>${l}</span><span class="num">${inr(v)}</span></div><i style="width:${v/m*100}%"></i></div>`;
+  $('#chCost').innerHTML=bar('Humans take every call',before,'')+bar('Agent first, humans for the rest',after,'now')}
+const inr2=n=>'₹'+n.toFixed(2).replace(/\.00$/,'');
+
+function draw(){drawConn();const id=$$('main>section').find(s=>!s.hidden)?.id;if(id==='overview')drawOverview();if(id==='calls')drawCalls();if(id==='tests')drawTests();if(id==='money'&&!$('#calcIn').contains(document.activeElement))drawMoney()}
+let rz;onresize=()=>{clearTimeout(rz);rz=setTimeout(draw,150)};
+(async()=>{show(location.hash.slice(1));gate();try{S.status=await api('status');S.tests=(await api('tests')).tests}catch(e){S.err=e.message}S.ready=true;draw();loadCalls()})();
+</script>
+</body>
+</html>

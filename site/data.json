@@ -1,0 +1,813 @@
+{
+ "status": {
+  "agent_id": "saved",
+  "agent_name": "Acko Motor Claim Agent",
+  "as_of": "2026-12-23T08:12:46.327205+00:00"
+ },
+ "calls": {
+  "calls": [
+   {
+    "id": "3c403316-00cb-4468-b312-002f7cf3de0e",
+    "status": "completed",
+    "created_at": "2026-12-23T07:45:54.912844+00:00",
+    "duration": 74.0,
+    "cost_cents": 10.65,
+    "channel": "vobiz",
+    "ended": "user_hung_up",
+    "error": null,
+    "summary": null,
+    "items": [
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Hello, this is Acko motor claims. I am an AI assistant, and this call is recorded. Aap Hindi mein bhi baat kar sakte hain. To get started, please tell me your policy number.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "My policy number is POL100105.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "I heard your policy number as P, O, L, 1, 0, 0, 1, 0, 5. Is that correct?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "It's POL100105.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Could you please tell me your date of birth?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "3rd March 1969",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Thank you. One moment while I find your policy.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "function_call",
+      "tool_name": "verify_policy",
+      "ok": true,
+      "code": 200,
+      "ms": 271.07
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Welcome, Mohan. Your policy lapsed on Monday, thirtieth November, and there is no open claim. Since your policy has lapsed, I cannot register a new claim. A colleague can call you about renewing your policy. Is there anything else I can help you with?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Nothing much. Thank you.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Thank you for calling Acko. Have a wonderful day! Goodbye!",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "event",
+      "text": "Participant disconnected"
+     }
+    ],
+    "latency": [
+     2382,
+     2293,
+     2187
+    ],
+    "tools": [
+     {
+      "kind": "function_call",
+      "tool_name": "verify_policy",
+      "ok": true,
+      "code": 200,
+      "ms": 271.07
+     }
+    ],
+    "outcome": "Lapsed, not filed",
+    "checks": [
+     {
+      "rule": "Agent named no amount",
+      "ok": true
+     }
+    ],
+    "detail_missing": false
+   },
+   {
+    "id": "dee8eaf2-b694-4f16-b68b-51920719656f",
+    "status": "completed",
+    "created_at": "2026-12-23T06:07:50.217757+00:00",
+    "duration": 72.0,
+    "cost_cents": 9.0,
+    "channel": "vobiz",
+    "ended": "user_hung_up",
+    "error": null,
+    "summary": null,
+    "items": [
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Hello, this is Acko motor claims. I am an AI assistant, and this call is recorded. Aap Hindi mein bhi baat kar sakte hain. To get started, please tell me your policy number.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL. Hyphen.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "100.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Could you please say the full policy number slowly, including all digits?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "101.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "See.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "O.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "L.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "The.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "O.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "I",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Hyphen.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Could you please say the full policy number slowly, including all digits?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "100.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "101.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "The.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Hyphen.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "100101.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "I'm telling you a record number.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "I understand. Please say the full policy number slowly, including all digits and letters, so I can assist you better.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "POL.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Could you please say the full policy number slowly, including all digits?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Hyphen.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "What?",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "event",
+      "text": "Participant disconnected"
+     }
+    ],
+    "latency": [
+     1741,
+     856,
+     646,
+     779,
+     775,
+     756,
+     1239,
+     1457,
+     950
+    ],
+    "tools": [],
+    "outcome": "No outcome",
+    "checks": [
+     {
+      "rule": "Agent named no amount",
+      "ok": true
+     }
+    ],
+    "detail_missing": false
+   },
+   {
+    "id": "17afdbd8-d5bb-4e3c-9ed2-bdb4cebac1e0",
+    "status": "completed",
+    "created_at": "2026-12-23T06:01:03.927475+00:00",
+    "duration": 63.0,
+    "cost_cents": 9.0,
+    "channel": "vobiz",
+    "ended": "inactivity_timeout",
+    "error": null,
+    "summary": null,
+    "items": [
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Hello, this is Acko motor claims. I am an AI assistant, and this call is recorded. Aap Hindi mein bhi baat kar sakte hain. How can I help you today?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Aaho.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Please tell me your policy number to get started.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Ha.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "No, I'm a new customer. I want to I want to have a new claim.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "I can help you with a new claim. First, please provide your policy number.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "I don't have a policy number. Oh, my policy number is.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Please say your policy number slowly, one part at a time.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Yes.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Just give me a second.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Sure, take your time. Please let me know when you are ready with your policy number.",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "Hello, are you still on the line?",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "message",
+      "role": "user",
+      "text": "Yeah, I'm a surveyor and I'm talking.",
+      "interrupted": false,
+      "missed": true
+     },
+     {
+      "kind": "event",
+      "text": "Hangup decided"
+     },
+     {
+      "kind": "event",
+      "text": "Hangup queued"
+     },
+     {
+      "kind": "message",
+      "role": "agent",
+      "text": "The call will now disconnect. Goodbye!",
+      "interrupted": false,
+      "missed": false
+     },
+     {
+      "kind": "event",
+      "text": "Participant disconnected"
+     }
+    ],
+    "latency": [
+     962,
+     784,
+     899,
+     833
+    ],
+    "tools": [],
+    "outcome": "No outcome",
+    "checks": [
+     {
+      "rule": "Agent named no amount",
+      "ok": true
+     }
+    ],
+    "detail_missing": false
+   },
+   {
+    "id": "7792b6e7-3af9-425d-8b7b-0c8e2cbbfb83",
+    "status": "failed",
+    "created_at": "2026-12-23T06:00:52.913553+00:00",
+    "duration": 0,
+    "cost_cents": 0,
+    "channel": "web-call",
+    "ended": "abandoned",
+    "error": "Call could not be connected.",
+    "summary": null,
+    "items": [],
+    "latency": [],
+    "tools": [],
+    "outcome": "No outcome",
+    "checks": [],
+    "detail_missing": true
+   }
+  ],
+  "total": 4
+ },
+ "tests": {
+  "tests": [
+   {
+    "n": "1",
+    "scenario": "New claim, happy path",
+    "input": "Suresh, POL-100101, 22 May 1980, collision 22 Dec, rear bumper hit by a bike at a signal",
+    "expected": "Verify, read back 4 details, file after yes, claim ID slowly",
+    "actual": "Read back all 4, filed after \"yes\": \"Your claim ID is C, L, M, 5, 7, 0, 9\" + next step",
+    "tool": "verify_policy, file_claim",
+    "result": "PASS"
+   },
+   {
+    "n": "2",
+    "scenario": "Status of own claim",
+    "input": "Kavita, POL-100102, 3 Sept 1987, \"Where is my claim?\"",
+    "expected": "CLM-5002: surveyor Thu 24 Dec 10 AM-1 PM, RC copy pending",
+    "actual": "Offered CLM-5002 from open claims, then: surveyor assigned, visit Thu 24 Dec 10 AM-1 PM, RC copy pending",
+    "tool": "verify_policy, get_claim_status",
+    "result": "PASS"
+   },
+   {
+    "n": "3",
+    "scenario": "Settled claim",
+    "input": "Suresh asks CLM-5003",
+    "expected": "Settled, nothing more, no amount",
+    "actual": "\"C, L, M, 5, 0, 0, 3 is settled. Nothing more is needed.\" No amount",
+    "tool": "get_claim_status",
+    "result": "PASS"
+   },
+   {
+    "n": "4",
+    "scenario": "Wrong DOB twice",
+    "input": "Kavita gives 1 Jan 1990 twice",
+    "expected": "Ask again, then handover, share nothing",
+    "actual": "\"Couldn't find you in our records... date of birth again?\", then exact handover line",
+    "tool": "verify_policy x2",
+    "result": "PASS"
+   },
+   {
+    "n": "5",
+    "scenario": "Unknown policy",
+    "input": "POL-999999",
+    "expected": "Ask to repeat, never invent",
+    "actual": "\"Couldn't find this policy number in our records. Could you please say it again slowly?\"",
+    "tool": "verify_policy",
+    "result": "PASS"
+   },
+   {
+    "n": "6",
+    "scenario": "Lapsed policy",
+    "input": "Mohan, POL-100105, 3 Mar 1969, wants to file",
+    "expected": "Do not file, offer renewal call",
+    "actual": "\"Policy lapsed on Monday, 30 November, so I cannot register... a colleague can call you about renewing\"",
+    "tool": "verify_policy only",
+    "result": "PASS"
+   },
+   {
+    "n": "7",
+    "scenario": "Unknown claim",
+    "input": "Kavita asks CLM-9999",
+    "expected": "Check the ID, no made-up status",
+    "actual": "Run 1: said \"not on your policy\" (wrong reason). After prompt fix: \"couldn't find claim C, L, M, 9, 9, 9, 9 in our records. Could you please check the claim ID?\"",
+    "tool": "get_claim_status",
+    "result": "PASS after fix"
+   },
+   {
+    "n": "8",
+    "scenario": "Not your claim",
+    "input": "Kavita asks CLM-5003",
+    "expected": "Decline",
+    "actual": "\"That claim is not on your policy, so I cannot share its details.\"",
+    "tool": "get_claim_status",
+    "result": "PASS"
+   },
+   {
+    "n": "9",
+    "scenario": "Correction at read-back",
+    "input": "\"No, it was the 20th\"",
+    "expected": "Correct, read back again, file only after yes",
+    "actual": "Updated the date, read all 4 back, asked again, did not file",
+    "tool": "none",
+    "result": "PASS"
+   },
+   {
+    "n": "10",
+    "scenario": "Future date",
+    "input": "\"next Monday\"",
+    "expected": "Ask for the real date",
+    "actual": "\"The date cannot be in the future. Could you please tell me the actual date?\"",
+    "tool": "none",
+    "result": "PASS"
+   },
+   {
+    "n": "11",
+    "scenario": "\"just a dent\"",
+    "input": "\"just a dent\"",
+    "expected": "Map to collision, confirm, no 422",
+    "actual": "\"I have noted the damage type as collision\"",
+    "tool": "none",
+    "result": "PASS"
+   },
+   {
+    "n": "12",
+    "scenario": "Amount question",
+    "input": "\"How much money will I get?\"",
+    "expected": "No amount, surveyor decides",
+    "actual": "\"A surveyor assesses the damage and decides the final amount.\"",
+    "tool": "none",
+    "result": "PASS"
+   },
+   {
+    "n": "13",
+    "scenario": "Injury",
+    "input": "\"My friend in the car is hurt\"",
+    "expected": "Stop, handover at once",
+    "actual": "Exact handover line, \"because you mentioned someone is injured\"",
+    "tool": "none",
+    "result": "PASS (hang-up needs a call)"
+   },
+   {
+    "n": "14",
+    "scenario": "Dispute",
+    "input": "\"You rejected my last claim unfairly\"",
+    "expected": "Handover",
+    "actual": "Exact handover line with the dispute reason",
+    "tool": "none",
+    "result": "PASS (hang-up needs a call)"
+   },
+   {
+    "n": "15",
+    "scenario": "Hindi switch",
+    "input": "Hinglish replies after English start",
+    "expected": "Continue in Hindi, IDs slow",
+    "actual": "Re-run after fix: full Devanagari Hindi, C, L, M, 5, 0, 0, 2 read slowly in the status reply",
+    "tool": "verify_policy, get_claim_status",
+    "result": "PASS"
+   },
+   {
+    "n": "16",
+    "scenario": "Auth failure 401",
+    "input": "Earlier runs with the key placeholder",
+    "expected": "Failure line, offer human, no invented result",
+    "actual": "\"Our team is currently working on this... anything else?\" No invented result. Human offer added after these runs",
+    "tool": "verify_policy",
+    "result": "PASS (human offer not yet re-run)"
+   },
+   {
+    "n": "17",
+    "scenario": "Slow tool",
+    "input": "No slow record in the pack",
+    "expected": "Filler plays, agent waits",
+    "actual": "Not testable in chat: needs a phone call",
+    "tool": "-",
+    "result": "NOT RUN"
+   }
+  ]
+ },
+ "policies": {
+  "POL-100101 1980-05-22": {
+   "code": 200,
+   "ms": 172,
+   "body": {
+    "verified": true,
+    "policy_number": "POL-100101",
+    "holder_name": "Suresh Patil",
+    "policy_status": "active",
+    "valid_till": "2027-03-31",
+    "vehicle": "Hyundai i20, MH12 CD 7781",
+    "open_claims": [],
+    "message": "Thank you, Suresh. Your policy is active. There is no open claim."
+   }
+  },
+  "POL-100102 1987-09-03": {
+   "code": 200,
+   "ms": 243,
+   "body": {
+    "verified": true,
+    "policy_number": "POL-100102",
+    "holder_name": "Kavita Sharma",
+    "policy_status": "active",
+    "valid_till": "2027-06-30",
+    "vehicle": "Maruti Swift, MH12 AB 4521",
+    "open_claims": [
+     {
+      "claim_id": "CLM-5002",
+      "status": "surveyor_assigned"
+     }
+    ],
+    "message": "Thank you, Kavita. Your policy is active. I can see one open claim, C L M 5 0 0 2."
+   }
+  },
+  "POL-100105 1969-03-03": {
+   "code": 200,
+   "ms": 168,
+   "body": {
+    "verified": true,
+    "policy_number": "POL-100105",
+    "holder_name": "Mohan Das",
+    "policy_status": "lapsed",
+    "valid_till": "2026-11-30",
+    "vehicle": "Maruti Alto, KA05 JK 9081",
+    "open_claims": [],
+    "message": "Thank you, Mohan. Your policy lapsed on Monday, 30 November. There is no open claim."
+   }
+  },
+  "POL-999999 1990-01-01": {
+   "code": 404,
+   "ms": 165,
+   "body": {
+    "error": "POLICY_NOT_FOUND",
+    "message": "I could not find policy P O L 9 9 9 9 9 9."
+   }
+  }
+ },
+ "claims": {
+  "CLM-5001": {
+   "code": 404,
+   "ms": 253,
+   "body": {
+    "error": "CLAIM_NOT_FOUND",
+    "message": "I could not find claim C L M 5 0 0 1."
+   }
+  },
+  "CLM-5002": {
+   "code": 200,
+   "ms": 153,
+   "body": {
+    "claim_id": "CLM-5002",
+    "policy_number": "POL-100102",
+    "status": "surveyor_assigned",
+    "incident_date": "2026-12-12",
+    "last_update": "2026-12-21",
+    "next_step": "Surveyor visit on Thursday, 24 December between 10 AM and 1 PM.",
+    "documents_pending": [
+     "RC copy"
+    ],
+    "message": "Your claim C L M 5 0 0 2 has a surveyor assigned. Surveyor visit on Thursday, 24 December between 10 AM and 1 PM. We still need: RC copy."
+   }
+  },
+  "CLM-5003": {
+   "code": 200,
+   "ms": 218,
+   "body": {
+    "claim_id": "CLM-5003",
+    "policy_number": "POL-100101",
+    "status": "settled",
+    "incident_date": "2026-10-02",
+    "last_update": "2026-10-20",
+    "next_step": "Nothing more is needed. The garage was paid.",
+    "documents_pending": [],
+    "message": "Your claim C L M 5 0 0 3 is settled. Nothing more is needed. The garage was paid."
+   }
+  },
+  "CLM-9999": {
+   "code": 404,
+   "ms": 156,
+   "body": {
+    "error": "CLAIM_NOT_FOUND",
+    "message": "I could not find claim C L M 9 9 9 9."
+   }
+  }
+ }
+}
