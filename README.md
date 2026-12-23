@@ -2,6 +2,8 @@
 
 A Bolna voice agent for a Mesa School case study. A caller can register a new motor claim or ask about an existing one, in English or Hindi. Mock data only. Not affiliated with Acko.
 
+Live dashboard: https://acko-motor-claim-agent.vercel.app
+
 ## How it works
 
 ```mermaid
